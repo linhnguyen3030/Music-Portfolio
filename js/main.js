@@ -5,21 +5,6 @@
   function hideAboutPage() {
     document.getElementById('page-about').classList.remove('active');
   }
-  function loadAboutPhoto(event) {
-    const file = event.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = e => {
-      const placeholder = document.querySelector('.about-photo-placeholder');
-      let img = placeholder.querySelector('img');
-      if (!img) { img = document.createElement('img'); placeholder.appendChild(img); }
-      img.src = e.target.result;
-      placeholder.querySelector('.collage-icon').style.display = 'none';
-      placeholder.querySelector('.collage-label').style.display = 'none';
-    };
-    reader.readAsDataURL(file);
-  }
-
   function showPage(id) {
     document.querySelectorAll('.band-page').forEach(p => p.classList.remove('active'));
     const page = document.getElementById('page-' + id);
@@ -53,7 +38,7 @@
       }
     } else {
       const label = isVideo ? 'Video' : 'Photo';
-      content.innerHTML = `<div class="lightbox-placeholder"><div class="big-icon">${isVideo ? '▶' : '◻'}</div><p>${label} placeholder — add your file path in the mediaRegistry</p></div>`;
+      content.innerHTML = `<div class="lightbox-placeholder"><div class="big-icon">${isVideo ? '▶' : '◻'}</div><p>${label} coming soon</p></div>`;
     }
     lb.classList.add('open');
   }

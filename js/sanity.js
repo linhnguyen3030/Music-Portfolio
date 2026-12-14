@@ -133,20 +133,25 @@
         .join("");
     }
     const bioField = document.querySelector(".about-bio-text");
-    if (bioField && a.fullBio) bioField.value = a.fullBio;
+    if (bioField && a.fullBio) {
+      bioField.innerHTML = a.fullBio
+        .split(/\n\s*\n/)
+        .map((p) => p.trim())
+        .filter(Boolean)
+        .map((p) => `<p>${escapeHtml(p)}</p>`)
+        .join("");
+    }
     if (a.photoUrl) {
-      const placeholder = document.querySelector(".about-photo-placeholder");
-      if (placeholder) {
-        let img = placeholder.querySelector("img");
+      const photo = document.querySelector(".about-photo");
+      if (photo) {
+        let img = photo.querySelector("img");
         if (!img) {
           img = document.createElement("img");
-          placeholder.appendChild(img);
+          img.alt = "About photo";
+          photo.appendChild(img);
         }
         img.src = a.photoUrl;
-        const icon = placeholder.querySelector(".collage-icon");
-        const label = placeholder.querySelector(".collage-label");
-        if (icon) icon.style.display = "none";
-        if (label) label.style.display = "none";
+        photo.hidden = false;
       }
     }
   }
@@ -181,9 +186,6 @@
         </li>`
       );
 
-      const desc = p.description
-        ? escapeHtml(p.description)
-        : "Add a short description — genre, vibe, what you do with this band...";
 
       bandPages.insertAdjacentHTML(
         "beforeend",
@@ -193,7 +195,7 @@
             <h2 class="band-page-title">${escapeHtml(p.title)}</h2>
           </div>
           <div style="padding: 0.5rem 1.5rem 0;">
-            <p class="band-desc band-desc--static">${desc}</p>
+            ${p.description ? `<p class="band-desc">${escapeHtml(p.description)}</p>` : ''}
             ${p.instagramUrl ? `<a href="${escapeHtml(p.instagramUrl)}" target="_blank" rel="noopener" class="social-link" style="margin-top:0.5rem;display:inline-block;">Instagram →</a>` : ''}
           </div>
           <div class="collage-wrap">
