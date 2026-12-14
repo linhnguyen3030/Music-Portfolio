@@ -201,13 +201,18 @@
           <div class="collage-wrap">
             <div class="collage">
               ${[0, 1, 2]
-                .map(
-                  (i) => `
-              <div class="collage-item" onclick="openLightbox('${escapeHtml(slug)}',${i})">
+                .map((i) => {
+                  const src = window.mediaRegistry[slug][i];
+                  const preview = src
+                    ? `<video class="collage-preview" src="${escapeHtml(src)}#t=0.1" muted playsinline preload="metadata" aria-hidden="true"></video>`
+                    : "";
+                  return `
+              <div class="collage-item${src ? " has-media" : ""}" onclick="openLightbox('${escapeHtml(slug)}',${i})">
+                ${preview}
                 <div class="collage-icon">▶</div>
                 <span class="collage-label">Video</span>
-              </div>`
-                )
+              </div>`;
+                })
                 .join("")}
             </div>
           </div>

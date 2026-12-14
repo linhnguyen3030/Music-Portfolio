@@ -707,6 +707,25 @@
     transition: border-color 0.25s, transform 0.2s;
   }
   .collage-item:hover { border-color: var(--olive); transform: scale(0.995); }
+  .collage-preview {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+  }
+  .collage-item.has-media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(10,10,9,0.35);
+    transition: background 0.25s;
+    pointer-events: none;
+  }
+  .collage-item.has-media:hover::after { background: rgba(10,10,9,0.15); }
+  .collage-item.has-media .collage-icon,
+  .collage-item.has-media .collage-label { position: relative; z-index: 1; color: var(--dust); }
   .collage-icon {
     font-size: 2rem;
     color: var(--olive-dim);
