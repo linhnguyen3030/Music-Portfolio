@@ -30,6 +30,12 @@ export const siteSettings = defineType({
       options: { hotspot: true },
     }),
     defineField({
+      name: "heroPhotoCredit",
+      title: "Hero photo credit",
+      type: "string",
+      description: 'Shown over the hero image, e.g. "Photographed by Madison Grey". Leave empty to hide.',
+    }),
+    defineField({
       name: "email",
       title: "Booking email",
       type: "string",

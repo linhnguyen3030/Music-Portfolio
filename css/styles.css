@@ -89,6 +89,21 @@
     overflow: hidden;
   }
 
+  /* Photographer credit, aligned with the hero's side padding */
+  .hero-credit {
+    position: absolute;
+    top: 22%;
+    left: 3rem;
+    right: 3rem;
+    margin: 0;
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    opacity: 0.8;
+  }
+  .hero-credit[hidden] { display: none; }
+
   /* Animated drum pulse rings */
   .hero-pulse {
     position: absolute;
@@ -881,6 +896,7 @@
     nav { padding: 1.25rem 1.5rem; }
     .nav-links { display: none; }
     .hero { padding: 0 1.5rem 4rem; }
+    .hero-credit { top: 4.5rem; left: 1.5rem; right: 1.5rem; }
     .section-inner { padding: 5rem 1.5rem; }
     .playing-grid { grid-template-columns: 1fr; gap: 3rem; }
     .session-cols { grid-template-columns: 1fr; gap: 2.5rem; }

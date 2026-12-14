@@ -18,6 +18,7 @@
       footerWebsite,
       reelUrl,
       "heroBg": heroBackground.asset->url,
+      heroPhotoCredit,
       socialLinks[]{ label, url }
     },
     "about": *[_type == "about"][0]{
@@ -78,6 +79,12 @@
       const l1 = escapeHtml(s.heroNameLine1 || "");
       const l2 = escapeHtml(s.heroNameLine2 || "");
       heroName.innerHTML = `${l1}<br>${l2}`;
+    }
+    const heroCredit = document.querySelector(".hero-credit");
+    if (heroCredit) {
+      const credit = (s.heroPhotoCredit || "").trim();
+      heroCredit.textContent = credit;
+      heroCredit.hidden = !credit;
     }
     const heroSub = document.querySelector(".hero-sub");
     if (heroSub && s.heroSubtitle) heroSub.textContent = s.heroSubtitle;
