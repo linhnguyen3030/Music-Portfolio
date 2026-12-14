@@ -648,6 +648,14 @@
     overflow: hidden;
   }
   .band-page.active { display: flex; flex-direction: column; }
+
+  /* While an overlay is open, lock the page behind it. Using the dynamic
+     viewport height keeps overlays covering the screen as mobile browser
+     toolbars show and hide. */
+  html.overlay-open,
+  html.overlay-open body { overflow: hidden; overscroll-behavior: none; }
+  .band-page,
+  .lightbox { height: 100vh; height: 100dvh; overscroll-behavior: contain; }
   .band-page-header {
     display: flex;
     align-items: center;
