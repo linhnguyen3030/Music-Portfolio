@@ -59,14 +59,13 @@
     <h2 class="band-page-title">About</h2>
   </div>
   <div class="about-full-inner">
-    <!-- Photo placeholder -->
-    <div class="about-photo-placeholder" onclick="document.getElementById('about-photo-upload').click()">
-      <div class="collage-icon">◻</div>
-      <span class="collage-label">Add Photo</span>
-      <input type="file" id="about-photo-upload" accept="image/*" style="display:none" onchange="loadAboutPhoto(event)">
-    </div>
+    <!-- Photo (filled from Sanity) -->
+    <div class="about-photo" hidden></div>
     <!-- Bio body -->
-    <textarea class="about-bio-text" placeholder="Write about yourself — your background, influences, experience, what drives you as a musician..."></textarea>
+    <div class="about-bio-text">
+      <p>Austin-based drummer focused on emotional, dynamic playing for live performance and studio sessions.</p>
+      <p>Influenced by indie, ambient, and alternative music with experience supporting artists across the Austin scene.</p>
+    </div>
   </div>
 </div>
 
@@ -123,9 +122,6 @@
       <button class="back-btn" onclick="hidePage()">← Back</button>
       <h2 class="band-page-title">TIGERS EYE</h2>
     </div>
-    <div style="padding: 0.5rem 1.5rem 0;">
-      <textarea class="band-desc" rows="2" placeholder="Add a short description — genre, vibe, what you do with this band..."></textarea>
-    </div>
     <div class="collage-wrap">
       <div class="collage">
         <div class="collage-item" onclick="openLightbox('tigers-eye',0)">
@@ -149,9 +145,6 @@
     <div class="band-page-header">
       <button class="back-btn" onclick="hidePage()">← Back</button>
       <h2 class="band-page-title">whisk</h2>
-    </div>
-    <div style="padding: 0.5rem 1.5rem 0;">
-      <textarea class="band-desc" rows="2" placeholder="Add a short description — genre, vibe, what you do with this band..."></textarea>
     </div>
     <div class="collage-wrap">
       <div class="collage">
@@ -177,9 +170,6 @@
       <button class="back-btn" onclick="hidePage()">← Back</button>
       <h2 class="band-page-title">Cloud Companion</h2>
     </div>
-    <div style="padding: 0.5rem 1.5rem 0;">
-      <textarea class="band-desc" rows="2" placeholder="Add a short description — genre, vibe, what you do with this band..."></textarea>
-    </div>
     <div class="collage-wrap">
       <div class="collage">
         <div class="collage-item" onclick="openLightbox('cloud-companion',0)">
@@ -203,9 +193,6 @@
     <div class="band-page-header">
       <button class="back-btn" onclick="hidePage()">← Back</button>
       <h2 class="band-page-title">Soul Sipper</h2>
-    </div>
-    <div style="padding: 0.5rem 1.5rem 0;">
-      <textarea class="band-desc" rows="2" placeholder="Add a short description — genre, vibe, what you do with this band..."></textarea>
     </div>
     <div class="collage-wrap">
       <div class="collage">
@@ -231,9 +218,6 @@
       <button class="back-btn" onclick="hidePage()">← Back</button>
       <h2 class="band-page-title">Savoy Big Band</h2>
     </div>
-    <div style="padding: 0.5rem 1.5rem 0;">
-      <textarea class="band-desc" rows="2" placeholder="Add a short description — genre, vibe, what you do with this band..."></textarea>
-    </div>
     <div class="collage-wrap">
       <div class="collage">
         <div class="collage-item" onclick="openLightbox('savoy-big-band',0)">
@@ -257,9 +241,6 @@
     <div class="band-page-header">
       <button class="back-btn" onclick="hidePage()">← Back</button>
       <h2 class="band-page-title">Souveniir</h2>
-    </div>
-    <div style="padding: 0.5rem 1.5rem 0;">
-      <textarea class="band-desc" rows="2" placeholder="Add a short description — genre, vibe, what you do with this band..."></textarea>
     </div>
     <div class="collage-wrap">
       <div class="collage">

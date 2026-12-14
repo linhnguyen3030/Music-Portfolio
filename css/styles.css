@@ -672,14 +672,10 @@
     padding: 0 0 0.75rem 0;
     border-bottom: 1px solid rgba(138,140,106,0.1);
     margin-bottom: 0;
-    outline: none;
     width: 100%;
-    background: none;
-    resize: none;
     line-height: 1.6;
+    white-space: pre-wrap;
   }
-  .band-desc::placeholder { color: var(--olive-dim); opacity: 0.7; }
-  p.band-desc { white-space: pre-wrap; }
   .collage-wrap {
     flex: 1;
     overflow: hidden;
@@ -818,25 +814,17 @@
     height: calc(100% - 70px);
     overflow-y: auto;
   }
-  .about-photo-placeholder {
+  .about-photo {
     background: var(--surface2);
-    border: 1px solid rgba(45,90,39,0.25);
     border-radius: 8px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 0.6rem;
-    cursor: pointer;
-    transition: border-color 0.25s;
     width: 100%;
     aspect-ratio: 4/3;
     position: relative;
     overflow: hidden;
     flex-shrink: 0;
   }
-  .about-photo-placeholder:hover { border-color: var(--olive); }
-  .about-photo-placeholder img {
+  .about-photo[hidden] { display: none; }
+  .about-photo img {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -850,19 +838,14 @@
     font-weight: 300;
     color: var(--dust);
     line-height: 1.9;
-    background: none;
-    border: none;
     border-bottom: 1px solid rgba(45,90,39,0.2);
-    outline: none;
-    resize: none;
     width: 100%;
-    height: 100%;
-    min-height: 400px;
     padding-bottom: 1rem;
   }
-  .about-bio-text::placeholder { color: var(--text-muted); opacity: 0.6; font-style: italic; }
+  .about-bio-text p { margin: 0 0 1.2em; white-space: pre-wrap; }
+  .about-bio-text p:last-child { margin-bottom: 0; }
   @media (max-width: 768px) {
-    .about-photo-placeholder { aspect-ratio: 4/3; }
+    .about-photo { aspect-ratio: 4/3; }
   }
   .fade-in {
     opacity: 0;
